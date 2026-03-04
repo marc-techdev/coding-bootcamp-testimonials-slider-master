@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <title>Frontend Mentor | Coding Bootcamp Testimonials Slider</title>
+    <meta
+      name="description"
+      content="Testimonials slider for a coding bootcamp featuring quotes from successful graduates."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "hsl(240, 38%, 20%)",
+              secondary: "hsl(240, 18%, 77%)",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* ── Base ─────────────────────────────────────────────────── */
+      body {
+        background-color: hsl(0, 0%, 98%);
+        font-family: "Inter", sans-serif;
+      }
+
+      /* ── Slide show/hide ──────────────────────────────────────── */
+      .slide {
+        display: none;
+      }
+      .slide.active {
+        display: flex;
+      }
+
+      /* ── Photo wrapper: the blob pattern sits OUTSIDE the img ── */
+      .photo-outer {
+        position: relative;
+        /* Extra space so the blob (which extends beyond the photo) is visible */
+        padding: 10% 12% 14%;
+      }
+      .photo-outer .blob {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        z-index: 0;
+      }
+      .photo-outer img.portrait {
+        position: relative;
+        z-index: 1;
+        border-radius: 0.5rem;
+        width: 100%;
+        height: auto;
+        display: block;
+        box-shadow: 0 20px 60px rgba(72, 64, 140, 0.2);
+      }
+
+      /* ── Nav pill ────────────────────────────────────────────── */
+      .nav-pill {
+        display: inline-flex;
+        background: white;
+        border-radius: 9999px;
+        box-shadow: 0 10px 30px rgba(72, 64, 140, 0.15);
+        overflow: hidden;
+      }
+      .nav-btn {
+        padding: 16px 20px;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .nav-btn:hover {
+        background: hsl(240, 20%, 96%);
+      }
+      .nav-btn svg path {
+        stroke: hsl(240, 18%, 77%);
+        transition: stroke 0.2s;
+      }
+      .nav-btn:hover svg path {
+        stroke: hsl(240, 38%, 20%);
+      }
+
+      /* ── Quotes pattern icon (above the photo) ───────────────── */
+      .quotes-icon {
+        position: absolute;
+        z-index: 10;
+      }
+
+      /* ── Bottom-left curve decoration ───────────────────────── */
+      .curve-decor {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: clamp(200px, 35vw, 380px);
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.55;
+      }
+
+      /* ── Attribution ─────────────────────────────────────────── */
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex flex-col items-center justify-center overflow-x-hidden relative py-20"
+  >
+    <!-- Bottom-left curve decoration -->
+    <img
+      src="./images/pattern-curve.svg"
+      alt=""
+      class="curve-decor"
+      aria-hidden="true"
+    />
+
+    <!-- ═══════════════════════════════════════════════════════════
+       SLIDER CONTAINER
+  ═════════════════════════════════════════════════════════════ -->
+    <main class="w-full max-w-[1200px] px-6 lg:px-16 relative z-10">
+      <!-- ──────────────── SLIDE 1: Tanya Sinclair ─────────────── -->
+      <div
+        id="slide-1"
+        class="slide active flex-col items-center lg:flex-row lg:items-center"
+      >
+        <!-- ❶ TEXT — below on mobile, left on desktop -->
+        <div
+          class="w-full lg:w-[45%] lg:flex-shrink-0 order-2 lg:order-1 mt-10 lg:mt-0 lg:pr-12 text-center lg:text-left relative"
+        >
+          <!-- Decorative quote SVG (desktop: top-left corner of text block) -->
+          <img
+            src="./images/pattern-quotes.svg"
+            alt=""
+            aria-hidden="true"
+            class="hidden lg:block absolute -top-12 left-0 w-[90px]"
+          />
+
+          <p
+            class="text-primary font-light text-[1.1rem] lg:text-[2rem] leading-[1.6] lg:leading-[1.45] relative z-10 lg:pt-10"
+          >
+            &#8220;&nbsp;I&#8217;ve been interested in coding for a while but
+            never taken the jump, until now. I couldn&#8217;t recommend this
+            course enough. I&#8217;m now in the job of my dreams and so excited
+            about the future.&nbsp;&#8221;
+          </p>
+
+          <p class="mt-6 lg:mt-8">
+            <strong class="text-primary font-bold text-sm lg:text-lg"
+              >Tanya Sinclair</strong
+            >
+            <span
+              class="text-secondary font-medium text-sm lg:text-base ml-2 lg:ml-3"
+              >UX Engineer</span
+            >
+          </p>
+        </div>
+
+        <!-- ❷ PHOTO — on top for mobile, right for desktop -->
+        <div
+          class="w-full lg:w-[55%] order-1 lg:order-2 flex justify-center lg:justify-end relative"
+        >
+          <!-- Quotes icon: centered top for mobile, top-right for desktop -->
+          <img
+            src="./images/pattern-quotes.svg"
+            alt=""
+            aria-hidden="true"
+            class="absolute z-20 w-[55px] lg:w-[80px] top-[3%] left-1/2 -translate-x-1/2 lg:top-0 lg:left-auto lg:right-[90px] lg:translate-x-0"
+          />
+
+          <!-- Photo + blob wrapper -->
+          <div
+            class="photo-outer w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[520px]"
+          >
+            <img
+              src="./images/pattern-bg.svg"
+              alt=""
+              class="blob"
+              aria-hidden="true"
+            />
+            <img
+              src="./images/image-tanya.jpg"
+              alt="Tanya Sinclair"
+              class="portrait"
+            />
+          </div>
+
+          <!-- Nav pill: below + centered on mobile; overlaps bottom edge of photo on desktop -->
+          <div
+            class="nav-pill absolute -bottom-5 left-1/2 -translate-x-1/2 lg:bottom-[3%] lg:left-[90px] lg:translate-x-0 z-30"
+          >
+            <button
+              class="nav-btn prev-btn"
+              aria-label="Previous testimonial"
+              id="prev-1"
+            >
+              <svg
+                width="10"
+                height="16"
+                viewBox="0 0 10 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 1L2 8l7 7"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="nav-btn next-btn"
+              aria-label="Next testimonial"
+              id="next-1"
+            >
+              <svg
+                width="10"
+                height="16"
+                viewBox="0 0 10 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1 1l7 7-7 7"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- /slide-1 -->
+
+      <!-- ──────────────── SLIDE 2: John Tarkpor ───────────────── -->
+      <div
+        id="slide-2"
+        class="slide flex-col items-center lg:flex-row lg:items-center"
+      >
+        <!-- ❶ TEXT -->
+        <div
+          class="w-full lg:w-[45%] lg:flex-shrink-0 order-2 lg:order-1 mt-10 lg:mt-0 lg:pr-12 text-center lg:text-left relative"
+        >
+          <img
+            src="./images/pattern-quotes.svg"
+            alt=""
+            aria-hidden="true"
+            class="hidden lg:block absolute -top-12 left-0 w-[90px]"
+          />
+
+          <p
+            class="text-primary font-light text-[1.1rem] lg:text-[2rem] leading-[1.6] lg:leading-[1.45] relative z-10 lg:pt-10"
+          >
+            &#8220;&nbsp;If you want to lay the best foundation possible
+            I&#8217;d recommend taking this course. The depth the instructors go
+            into is incredible. I now feel so confident about starting up as a
+            professional developer.&nbsp;&#8221;
+          </p>
+
+          <p class="mt-6 lg:mt-8">
+            <strong class="text-primary font-bold text-sm lg:text-lg"
+              >John Tarkpor</strong
+            >
+            <span
+              class="text-secondary font-medium text-sm lg:text-base ml-2 lg:ml-3"
+              >Junior Front-end Developer</span
+            >
+          </p>
+        </div>
+
+        <!-- ❷ PHOTO -->
+        <div
+          class="w-full lg:w-[55%] order-1 lg:order-2 flex justify-center lg:justify-end relative"
+        >
+          <img
+            src="./images/pattern-quotes.svg"
+            alt=""
+            aria-hidden="true"
+            class="absolute z-20 w-[55px] lg:w-[80px] top-[3%] left-1/2 -translate-x-1/2 lg:top-0 lg:left-auto lg:right-[90px] lg:translate-x-0"
+          />
+
+          <div
+            class="photo-outer w-full max-w-[290px] sm:max-w-[360px] lg:max-w-[520px]"
+          >
+            <img
+              src="./images/pattern-bg.svg"
+              alt=""
+              class="blob"
+              aria-hidden="true"
+            />
+            <img
+              src="./images/image-john.jpg"
+              alt="John Tarkpor"
+              class="portrait"
+            />
+          </div>
+
+          <div
+            class="nav-pill absolute -bottom-5 left-1/2 -translate-x-1/2 lg:bottom-[3%] lg:left-[90px] lg:translate-x-0 z-30"
+          >
+            <button
+              class="nav-btn prev-btn"
+              aria-label="Previous testimonial"
+              id="prev-2"
+            >
+              <svg
+                width="10"
+                height="16"
+                viewBox="0 0 10 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 1L2 8l7 7"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              class="nav-btn next-btn"
+              aria-label="Next testimonial"
+              id="next-2"
+            >
+              <svg
+                width="10"
+                height="16"
+                viewBox="0 0 10 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1 1l7 7-7 7"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- /slide-2 -->
+    </main>
+
+    <!-- Attribution -->
+    <p class="attribution fixed bottom-3 w-full z-10">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Your Name Here</a>.
+    </p>
+
+    <script>
+      /**
+       * Testimonial slider – navigates between slides.
+       * Uses a simple array of slide elements and an active index.
+       */
+      (function () {
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        let current = 0;
+
+        /**
+         * Navigate to a slide by index (wraps around).
+         * @param {number} index
+         */
+        function goTo(index) {
+          slides[current].classList.remove("active");
+          current = ((index % slides.length) + slides.length) % slides.length;
+          slides[current].classList.add("active");
+        }
+
+        // Attach to every prev/next button across all slides
+        document
+          .querySelectorAll(".prev-btn")
+          .forEach((btn) =>
+            btn.addEventListener("click", () => goTo(current - 1)),
+          );
+        document
+          .querySelectorAll(".next-btn")
+          .forEach((btn) =>
+            btn.addEventListener("click", () => goTo(current + 1)),
+          );
+      })();
+    </script>
+  </body>
+</html>
